@@ -38,7 +38,7 @@
     background: #1e2022;
   }
   .collage a { display: block; position: relative; overflow: hidden; }
-  .collage img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.725); transition: filter 0.2s; }
+  .collage img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.794); transition: filter 0.2s; }
   .collage a:hover img, .collage a:focus-visible img { filter: brightness(1); }
   @media (min-width: 720px) {
     .collage { grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(3, 1fr); }
@@ -74,6 +74,26 @@
   a.btn:active { opacity: 0.8; }
   .fine { margin: 12px 0 0; font-size: 0.72rem; letter-spacing: 0.04em; color: var(--muted); }
   .fine a { color: var(--muted); }
+
+  /* Draggable card: grab the name area or the MOVE ME badge */
+  .card.floating { position: fixed; margin: 0; }
+  .name-block { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .card.dragging .name-block, .card.dragging .move-badge { cursor: grabbing; }
+  .move-badge {
+    position: absolute; top: -15px; right: -10px;
+    display: flex; align-items: center; gap: 5px;
+    background: var(--orange); color: #fff; border: 2px solid #fff; border-radius: 999px;
+    padding: 5px 9px 5px 7px; font-size: 0.62rem; letter-spacing: 0.08em; line-height: 1;
+    cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  .move-badge svg { width: 14px; height: 14px; }
+  .card.moved .move-badge { animation: none; }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 106, 19, 0.7); }
+    50% { transform: scale(1.08); box-shadow: 0 0 0 8px rgba(255, 106, 19, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) { .move-badge { animation: none; } }
 
   /* Photo viewer */
   .viewer {
@@ -112,6 +132,7 @@
   </nav>
 
   <main class="card">
+    <div class="move-badge" id="movebadge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>Move me</div>
     <div class="name-block" id="nameblock">
       <h1><span class="fit" id="name">Joel Scott</span></h1>
       <p class="role"><span class="fit" id="role">Handyman</span></p>
@@ -160,6 +181,50 @@
   document.getElementById('close').addEventListener('click', closeViewer);
   viewer.addEventListener('click', function (e) { if (e.target === viewer) closeViewer(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeViewer(); });
+  // Drag the card by its name area or the MOVE ME badge; it stays on screen
+  (function () {
+    var card = document.querySelector('.card');
+    var handles = [document.getElementById('nameblock'), document.getElementById('movebadge')];
+    var start = null;
+    function place(l, t) {
+      // The card may slide partly off screen, but its name area always stays in reach
+      var w = card.offsetWidth, keep = 90;
+      var nameH = document.getElementById('nameblock').getBoundingClientRect().height;
+      var lo = keep - w, hi = innerWidth - keep;
+      var tlo = 20, thi = innerHeight - (nameH + 40);
+      card.style.left = Math.min(Math.max(l, lo), hi) + 'px';
+      card.style.top = Math.min(Math.max(t, tlo), thi) + 'px';
+    }
+    function down(e) {
+      var r = card.getBoundingClientRect();
+      if (!card.classList.contains('floating')) {
+        card.classList.add('floating');
+        card.style.left = r.left + 'px'; card.style.top = r.top + 'px';
+      }
+      start = { x: e.clientX, y: e.clientY, l: r.left, t: r.top };
+      e.currentTarget.setPointerCapture(e.pointerId);
+      card.classList.add('dragging');
+      e.preventDefault();
+    }
+    function move(e) {
+      if (!start) return;
+      var dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) card.classList.add('moved');
+      place(start.l + dx, start.t + dy);
+    }
+    function up() { start = null; card.classList.remove('dragging'); }
+    handles.forEach(function (h) {
+      h.addEventListener('pointerdown', down);
+      h.addEventListener('pointermove', move);
+      h.addEventListener('pointerup', up);
+      h.addEventListener('pointercancel', up);
+    });
+    window.addEventListener('resize', function () {
+      if (card.classList.contains('floating')) {
+        var r = card.getBoundingClientRect(); place(r.left, r.top);
+      }
+    });
+  })();
 </script>
 </body>
 </html>
