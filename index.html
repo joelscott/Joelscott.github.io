@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joel Scott — Handyman</title>
+<meta name="description" content="Joel Scott — Construction and Mechanical Services. Handyman in Big Rapids, Michigan.">
+<meta name="theme-color" content="#1e2022">
+<style>
+  @font-face { font-family: "Heros"; src: url("fonts/heros-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  :root {
+    --paint: #3b3e41;   /* anthracite / dark grey to match the Touareg */
+    --ink: #ffffff;
+    --muted: #d3d6da;
+    --orange: #ff6a13;
+    --radius: 16px;
+    --btn-radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: #1e2022;
+    color: var(--ink);
+    font-family: "Heros", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    min-height: 100vh; min-height: 100dvh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px 0;
+  }
+
+  /* Photo collage of past work, fixed behind everything; tap a photo to open it */
+  .collage {
+    position: fixed; inset: 0; z-index: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 3px;
+    background: #1e2022;
+  }
+  .collage a { display: block; position: relative; overflow: hidden; }
+  .collage img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.725); transition: filter 0.2s; }
+  .collage a:hover img, .collage a:focus-visible img { filter: brightness(1); }
+  @media (min-width: 720px) {
+    .collage { grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(3, 1fr); }
+  }
+
+  /* Card: narrowed to sit over the centre column, spilling a little into its neighbours */
+  .card {
+    position: relative; z-index: 1;
+    width: min(60vw, 250px);
+    background: var(--paint);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 18px 12px 14px;
+    text-align: center;
+    text-transform: uppercase;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  }
+  .name-block { width: 100%; }
+  .fit { display: inline-block; white-space: nowrap; }
+  h1 { margin: 0; font-size: 2.6rem; font-weight: 700; line-height: 1.05; }
+  .role { margin: 4px 0 0; color: var(--orange); }
+  .role .fit { letter-spacing: 0.1em; margin-right: -0.1em; font-size: 1.3rem; line-height: 1.1; }
+  .co { margin: 12px 0 14px; font-size: 0.72rem; color: var(--muted); line-height: 1.35; letter-spacing: 0.04em; }
+  .cta { margin: 0; font-size: 1.05rem; letter-spacing: 0.02em; }
+  .arrow { display: block; width: 26px; height: 26px; margin: 4px auto 2px; color: var(--orange); }
+  a.btn {
+    display: block; text-decoration: none; font-size: 0.88rem; letter-spacing: 0.04em;
+    padding: 12px 6px; margin-top: 8px;
+    border: 2px solid var(--ink); border-radius: var(--btn-radius);
+    color: var(--ink);
+  }
+  a.btn.primary { background: var(--orange); border-color: var(--orange); }
+  a.btn:active { opacity: 0.8; }
+  .fine { margin: 12px 0 0; font-size: 0.72rem; letter-spacing: 0.04em; color: var(--muted); }
+  .fine a { color: var(--muted); }
+
+  /* Photo viewer */
+  .viewer {
+    position: fixed; inset: 0; z-index: 10;
+    background: rgba(10, 11, 12, 0.94);
+    display: none; align-items: center; justify-content: center;
+    padding: 56px 12px 24px;
+  }
+  .viewer.open { display: flex; }
+  .viewer img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; }
+  .viewer button {
+    position: absolute; top: 12px; right: 12px;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 2px solid var(--ink); background: var(--paint); color: var(--ink);
+    font: 700 1.4rem/1 "Heros", "Helvetica Neue", Helvetica, Arial, sans-serif; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <nav class="collage" aria-label="Recent work photos">
+    <a href="photos/large/work-01.jpg"><img src="photos/work-01.jpg" alt="Laundry room cabinets and butcher block counter"></a>
+    <a href="photos/large/work-06.jpg"><img src="photos/work-06.jpg" alt="Hydronic zone manifold"></a>
+    <a href="photos/large/work-10.jpg"><img src="photos/work-10.jpg" alt="House framing and roof trusses"></a>
+    <a href="photos/large/work-04.jpg"><img src="photos/work-04.jpg" alt="Hall with refinished wood floor"></a>
+    <a href="photos/large/work-12.jpg"><img src="photos/work-12.jpg" alt="Greenhouse heating zone panel"></a>
+    <a href="photos/large/work-02.jpg"><img src="photos/work-02.jpg" alt="Kitchen cabinets and tile backsplash"></a>
+    <a href="photos/large/work-07.jpg"><img src="photos/work-07.jpg" alt="Work trailer lighting build-out"></a>
+    <a href="photos/large/work-11.jpg"><img src="photos/work-11.jpg" alt="Soldered copper manifold"></a>
+    <a href="photos/large/work-13.jpg"><img src="photos/work-13.jpg" alt="New window installation"></a>
+    <a href="photos/large/work-08.jpg"><img src="photos/work-08.jpg" alt="Trailer workbench and tool storage"></a>
+    <a href="photos/large/work-03.jpg"><img src="photos/work-03.jpg" alt="Beadboard alcove with arched ceiling"></a>
+    <a href="photos/large/work-14.jpg"><img src="photos/work-14.jpg" alt="Refinished maple floor"></a>
+    <a href="photos/large/work-05.jpg"><img src="photos/work-05.jpg" alt="Coated utility room floor"></a>
+    <a href="photos/large/work-09.jpg"><img src="photos/work-09.jpg" alt="Finished work trailer interior"></a>
+    <a href="photos/large/work-15.jpg"><img src="photos/work-15.jpg" alt="Bedroom with wood plank ceiling"></a>
+  </nav>
+
+  <main class="card">
+    <div class="name-block" id="nameblock">
+      <h1><span class="fit" id="name">Joel Scott</span></h1>
+      <p class="role"><span class="fit" id="role">Handyman</span></p>
+    </div>
+    <p class="co">Construction and<br>Mechanical Services</p>
+    <p class="cta">Contact Joel now</p>
+    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v14.5M6 13.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <a class="btn primary" href="joel.vcf">Save Contact</a>
+    <a class="btn" href="tel:+12317661135">Call 231-766-1135</a>
+    <a class="btn" href="sms:+12317661135">Text 231-766-1135</a>
+    <p class="fine"><a href="mailto:joel.theo@gmail.com">Or send an email</a></p>
+  </main>
+
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photo">
+    <button type="button" id="close" aria-label="Close">&times;</button>
+    <img id="viewer-img" alt="">
+  </div>
+
+<script>
+  // Scale "JOEL SCOTT" to fill the card width, then scale "HANDYMAN" to match it
+  function fitTo(el, target, trailing) {
+    el.style.fontSize = '100px';
+    var w = el.getBoundingClientRect().width - (trailing ? 100 * trailing : 0);
+    if (w > 0) el.style.fontSize = (100 * target / w) + 'px';
+  }
+  function fitRole() {
+    var box = document.getElementById('nameblock').clientWidth;
+    fitTo(document.getElementById('name'), box, 0);
+    fitTo(document.getElementById('role'), box, 0.1);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitRole);
+  window.addEventListener('load', fitRole);
+  window.addEventListener('resize', fitRole);
+
+  // Tap a background photo to view it large; pinch to zoom works as normal
+  var viewer = document.getElementById('viewer'), vimg = document.getElementById('viewer-img');
+  document.querySelectorAll('.collage a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      vimg.src = a.getAttribute('href');
+      vimg.alt = a.querySelector('img').alt;
+      viewer.classList.add('open');
+    });
+  });
+  function closeViewer() { viewer.classList.remove('open'); vimg.removeAttribute('src'); }
+  document.getElementById('close').addEventListener('click', closeViewer);
+  viewer.addEventListener('click', function (e) { if (e.target === viewer) closeViewer(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeViewer(); });
+</script>
+</body>
+</html>
